@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --blue: #58a9df;
+    --dark-blue: #2779b5;
+    --light-blue: #e9f6ff;
+    --orange: #ff9b54;
+    --yellow: #ffcf55;
+    --dark: #34465a;
+    --gray: #718096;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Prompt', sans-serif;
+}
+
+body {
+    background: #f3f9ff;
+    color: var(--dark);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background decoration */
+body::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #ffdc83;
+    border-radius: 50%;
+    top: -150px;
+    right: -100px;
+    opacity: .35;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: #8ed1fa;
+    border-radius: 50%;
+    bottom: -150px;
+    left: -100px;
+    opacity: .3;
+    z-index: -1;
+}
+
+/* Navigation */
+.navbar {
+    max-width: 1100px;
+    margin: 25px auto 35px;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--dark-blue);
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-tag {
+    background: white;
+    color: var(--dark-blue);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: .85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px #b6d9ef55;
+}
+
+/* Main layout */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px 60px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.card {
+    background: white;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 8px 30px rgba(68, 135, 180, .09);
+    transition: .3s ease;
+    border: 1px solid #eaf3fa;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(68, 135, 180, .16);
+}
+
+/* Profile */
+.profile-card {
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    padding-top: 35px;
+}
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 115px;
+    background: linear-gradient(120deg, #62b8ed, #8bd8f7);
+}
+
+.student-id {
+    position: relative;
+    display: inline-block;
+    background: #fff3d2;
+    color: #bd7829;
+    padding: 7px 17px;
+    border-radius: 30px;
+    font-size: .82rem;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.profile-img-wrapper {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    padding: 6px;
+    background: white;
+    box-shadow: 0 5px 20px #438ab944;
+}
+
+.profile-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e8f4fc;
+}
+
+.profile-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.profile-role {
+    color: var(--blue);
+    font-size: .9rem;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.about-box {
+    background: #fff8e9;
+    padding: 18px;
+    border-radius: 16px;
+    text-align: left;
+    border-left: 4px solid var(--yellow);
+}
+
+.about-title {
+    color: #d88c37;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.about-text {
+    color: #667085;
+    font-size: .88rem;
+}
+
+/* Right column */
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.welcome-card {
+    background: linear-gradient(120deg, #55a9df, #82cef0);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    padding: 35px;
+}
+
+.welcome-card::after {
+    content: "✦";
+    position: absolute;
+    right: 30px;
+    top: 5px;
+    font-size: 100px;
+    color: #ffffff33;
+}
+
+.welcome-card h1 {
+    font-size: 1.9rem;
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-card p {
+    font-size: .95rem;
+    color: #f1faff;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-label {
+    display: inline-block;
+    background: var(--yellow);
+    color: #805b1d;
+    font-size: .75rem;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+/* Section headings */
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dark-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.section-title::before {
+    content: "";
+    width: 7px;
+    height: 25px;
+    background: var(--orange);
+    border-radius: 10px;
+}
+
+/* Skills */
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.skill-tag {
+    background: #eaf6ff;
+    color: #347eae;
+    padding: 8px 17px;
+    border-radius: 12px;
+    font-size: .88rem;
+    font-weight: 500;
+    transition: .25s;
+}
+
+.skill-tag:nth-child(3n+2) {
+    background: #fff3e7;
+    color: #d78339;
+}
+
+.skill-tag:nth-child(3n) {
+    background: #fff8d9;
+    color: #ad8526;
+}
+
+.skill-tag:hover {
+    transform: translateY(-4px);
+    filter: brightness(.96);
+}
+
+/* Education timeline */
+.timeline-item {
+    position: relative;
+    padding: 5px 15px 20px 28px;
+    border-left: 2px solid #c9e6f8;
+    margin-left: 8px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    background: var(--orange);
+    border: 3px solid #fff0df;
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    font-size: .98rem;
+    color: #3d5368;
+    margin-bottom: 5px;
+}
+
+.timeline-item p {
+    font-size: .86rem;
+    color: var(--gray);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    color: #91a8ba;
+    font-size: .8rem;
+    padding: 15px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+    }
+
+    .navbar {
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-card {
+        padding: 25px;
+    }
+
+    .welcome-card h1 {
+        font-size: 1.45rem;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .logo {
+        font-size: 1.15rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="logo">MY<span>PORTFOLIO.</span></div>
+    <div class="nav-tag">✦ Personal Profile</div>
+</nav>
+
+<div class="container">
+
+    <!-- Left Profile -->
+    <aside class="card profile-card">
+
+        <div class="student-id">
+            ID : 69040233119
+        </div>
+
+        <div class="profile-img-wrapper">
+            <img src="profile.jpg" alt="รูปโปรไฟล์">
+        </div>
+
+        <h2 class="profile-name">พรรณราย คำสร้าง</h2>
+        <p class="profile-role">Information Technology Student</p>
+
+        <div class="about-box">
+            <div class="about-title">✦ ABOUT ME</div>
+            <p class="about-text">
+                สวัสดีค่ะ ชื่อ แน็ป เป็นคนที่ชื่นชอบการเรียนรู้และการสร้างสรรค์สิ่งใหม่ ๆ สนใจเทคโนโลยี การออกแบบ และการทำงานที่ได้ใช้ความคิดสร้างสรรค์ พร้อมเปิดรับประสบการณ์ใหม่ ๆ เพื่อพัฒนาตัวเองอยู่เสมอ
+            </p>
+        </div>
+
+    </aside>
+
+    <!-- Right Content -->
+    <main class="right-column">
+
+        <!-- Welcome -->
+        <section class="card welcome-card">
+            <span class="welcome-label">WELCOME TO MY PROFILE</span>
+            <h1>HELLO, I'M PANNARAI! ☀</h1>
+            <p>นักศึกษาสาขาเทคโนโลยีสารสนเทศ | ชั้นปีที่ 1</p>
+        </section>
+
+        <!-- Skills -->
+        <section class="card">
+            <h2 class="section-title">SKILLS / ทักษะความสามารถ</h2>
+
+            <div class="skills-list">
+                <span class="skill-tag">HTML / CSS</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Git & GitHub</span>
+                <span class="skill-tag">วาดรูป</span>
+                <span class="skill-tag">Graphic Design</span>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="card">
+            <h2 class="section-title">EDUCATION / การศึกษา</h2>
+
+            <div class="timeline-item">
+                <h3>มหาวิทยาลัยราชภัฏอุดรธานี</h3>
+                <p>คณะวิทยาศาสตร์ | สาขาเทคโนโลยีสารสนเทศ</p>
+                <p>กำลังศึกษาชั้นปีที่ 1</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>โรงเรียนโซ่พิสัยพิทยาคม</h3>
+                <p>แผนการเรียน สายภาษาอังกฤษเพื่อการสื่อสาร</p>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<footer class="footer">
+    © 2026 MY PORTFOLIO | Designed with ☀ and creativity
+</footer>
+
+</body>
+</html>
